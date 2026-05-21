@@ -31,4 +31,32 @@ public class Lista {
         return prim;
     }
 
+    public void addOrdenado(int valor) {
+
+        Nodo novo = new Nodo();
+        novo.setValor(valor);
+
+        if (prim == null) {
+            prim = novo;
+            return;
+        }
+
+        if (valor < prim.getValor()) {
+            novo.setProx(prim);
+            prim = novo;
+            return;
+        }
+
+        Nodo atual = prim;
+
+        while (atual.getProx() != null &&
+                atual.getProx().getValor() < valor) {
+
+            atual = atual.getProx();
+        }
+
+        novo.setProx(atual.getProx());
+        atual.setProx(novo);
+    }
+
 }
